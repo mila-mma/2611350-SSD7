@@ -10,7 +10,17 @@ http:
     app-weighted:
       weighted:
         services:
-          - name: app-stable@docker
-            weight: 50
-          - name: app-canary@docker
-            weight: 50
+          - name: app-stable
+            weight: 90
+          - name: app-canary
+            weight: 10
+
+    app-stable:
+      loadBalancer:
+        servers:
+          - url: "http://app-stable:8080"
+
+    app-canary:
+      loadBalancer:
+        servers:
+          - url: "http://app-canary:8080"
